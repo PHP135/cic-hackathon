@@ -7,12 +7,7 @@ app.secret_key = "concac"
 @app.route("/home")
 def home():
     return render_template("index.html")
-@app.route('/disease-display')
-def disease_Display():
-    return render_template("monitor.html")
-@app.route('/weather-condition')
-def weather():
-    return render_template("weather.html")
+
 
 
 

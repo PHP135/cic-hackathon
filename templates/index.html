@@ -1,17 +1,348 @@
-{% extends "base.html" %}
-{% block title%}Smart Grape Farm{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Vineyard - Intelligent Monitoring & Disease Detection System</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E5631',
+                        secondary: '#D4AF37',
+                        dark: '#0A0A0A',
+                        light: '#F5F5F5',
+                        accent: '#4CAF50',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F5F5F5;
+            font-family: Arial, sans-serif;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            z-index: -1;
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: #1E5631;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #D4AF37;
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 2px solid #D4AF37;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 left-0 w-full bg-black bg-opacity-50 z-50 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-secondary">Smart Vineyard</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:text-secondary transition-colors">About</a>
+                <a href="#monitoring" class="hover:text-secondary transition-colors">Monitoring</a>
+                <a href="#weather" class="hover:text-secondary transition-colors">Weather</a>
+                <a href="#disease" class="hover:text-secondary transition-colors">Disease</a>
+            </div>
+            <button class="md:hidden text-white focus:outline-none" id="menu-toggle">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <div class="md:hidden bg-black bg-opacity-90 w-full absolute top-full left-0 py-4 px-4 hidden" id="mobile-menu">
+            <div class="flex flex-col space-y-4">
+                <a href="#about" class="hover:text-secondary transition-colors">About</a>
+                <a href="#monitoring" class="hover:text-secondary transition-colors">Monitoring</a>
+                <a href="#weather" class="hover:text-secondary transition-colors">Weather</a>
+                <a href="#disease" class="hover:text-secondary transition-colors">Disease</a>
+            </div>
+        </div>
+    </nav>
 
+    <section class="hero-section flex items-center justify-center">
+        <img src="https://p26-doubao-search-sign.byteimg.com/labis/cfb9754eeece7415e555f3363661413d~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1777866864&x-signature=EbSz0HDagHxQzzuqIF1F7o1fIHg%3D" alt="Vineyard Landscape" class="hero-bg">
+        <div class="hero-content container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Smart Vineyard Monitoring System</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Utilizing advanced image recognition technology to monitor grape health in real-time, improving planting efficiency and yield</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button class="btn-primary" onclick="scrollToSection('about')">Learn More</button>
+                <button class="btn-secondary" onclick="scrollToSection('disease')">Try Now</button>
+            </div>
+        </div>
+    </section>
 
-{%block section%}
-<section class="intro">
-    <h2>Project Introduction</h2>
-    <p>
-        This system uses high-definition cameras and artificial intelligence models to monitor the health status of grapes in real-time, identify diseases, and provide intelligent management recommendations.
-    </p>
-    <img src="/static/images/pic1-grape.jpeg" alt="Vineyard" class="main-img">
-</section>
-{%endblock%}
+    <section id="about" class="section bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">About the Project</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-lg mb-4">The Smart Vineyard Monitoring System is an innovative agricultural technology project designed to help vineyard farmers monitor grape health in real-time through advanced image recognition technology and algorithms, enabling early detection and treatment of disease issues, thereby improving planting efficiency and yield.</p>
+                    <p class="text-lg mb-6">Our system uses intelligent cameras installed in the vineyard to regularly capture high-definition images of grape leaves, then uses algorithms to analyze the images, identify potential disease symptoms, and provide corresponding treatment recommendations.</p>
+                </div>
+                <div>
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/6a0b1696be9b459bad0bcca3f6f64c30~tplv-a9rns2rl98-image.image?rcl=20251105115401AB89BA48174BAC6B1612&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1764906885&x-signature=yGzrGipsy7boyV0rFJro0UjDcY0%3D" alt="Smart Agricultural Technology" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="section bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Core Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card">
+                    <div class="text-4xl text-secondary mb-4">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Real-time Monitoring</h3>
+                    <p>Through intelligent cameras distributed throughout the vineyard, we capture high-definition images of grape leaves in real-time, providing comprehensive visual monitoring.</p>
+                </div>
+                <div class="card">
+                    <div class="text-4xl text-secondary mb-4">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Weather Data Integration</h3>
+                    <p>Integrate real-time weather data, analyze the impact of weather changes on grape growth, and provide targeted planting recommendations.</p>
+                </div>
+                <div class="card">
+                    <div class="text-4xl text-secondary mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Disease Detection</h3>
+                    <p>Utilizing algorithms to automatically identify disease symptoms on grape leaves, enabling early detection and treatment of potential problems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section id="monitoring" class="section bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Real-time Monitoring</h2>
+            <p class="text-lg mb-8 max-w-3xl">Our system uses intelligent cameras distributed throughout the vineyard to capture high-definition images of grape leaves in real-time, providing comprehensive visual monitoring.</p>
+            
+            <div class="card">
+                <div class="relative">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/1a24e5e8e52f1415bf046307794f6aec~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1777866864&x-signature=J1gW5z17H6k1IER5ljSWwvtOO4w%3D" alt="Vineyard Monitoring" class="w-full h-96 object-cover rounded-lg">
+                    <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm flex items-center">
+                        <i class="fas fa-circle text-xs mr-2"></i> Live
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <h3 class="text-xl font-bold">Vineyard Monitoring</h3>
+                    <p class="text-gray-400">Last updated: 2025-11-2 14:00</p>
+                    <div class="mt-4 flex items-center">
+                        <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                        <span>Health Status: Good</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section id="weather" class="section bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Weather Data</h2>
+            <p class="text-lg mb-8 max-w-3xl">Our system integrates real-time weather data to analyze the impact of weather changes on grape growth and provide targeted planting recommendations.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Current Weather</h3>
+                        <div class="text-4xl">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-gray-300">Temperature</p>
+                            <p class="text-3xl font-bold">28°C</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-300">Humidity</p>
+                            <p class="text-3xl font-bold">65%</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-300">Wind Speed</p>
+                            <p class="text-3xl font-bold">12 km/h</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-300">Rainfall</p>
+                            <p class="text-3xl font-bold">0 mm</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-6">Weather Forecast</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-bold">Today</p>
+                                <p class="text-gray-300">Sunny</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-sun text-yellow-400 mr-3 text-xl"></i>
+                                <span>28°C / 20°C</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-bold">Tomorrow</p>
+                                <p class="text-gray-300">Cloudy</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-cloud text-gray-400 mr-3 text-xl"></i>
+                                <span>26°C / 19°C</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-bold">Day After Tomorrow</p>
+                                <p class="text-gray-300">Light Rain</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-cloud-rain text-blue-400 mr-3 text-xl"></i>
+                                <span>24°C / 18°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section id="disease" class="section bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Disease Detection</h2>
+            <p class="text-lg mb-8 max-w-3xl">Our system utilizes advanced algorithms to automatically identify disease symptoms on grape leaves, enabling early detection and treatment of potential problems.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="card text-center p-8">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-secondary mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Upload Grape Leaf Image</h3>
+                        <p class="text-gray-400 mb-4">Click or drag image here</p>
+                        <button class="btn-primary">Select Image</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold mb-6">Common Grape Diseases</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/pgc-image/15da80e305574bf8a56845c600ae75c5~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1777866864&x-signature=bOjF5p75Ca6Ms9S03RWaihwMPPw%3D" alt="Grape Brown Spot" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold mb-2">Brown Spot</h4>
+                        <p class="text-sm text-gray-400">Mainly affects leaves, initially appearing as small brown spots that expand into circular or irregular lesions, causing premature leaf drop in severe cases.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/965809811418906649~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1777866864&x-signature=hZky1kC7GrSAsmSD4E7pAiR4jAg%3D" alt="Grape Downy Mildew" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold mb-2">Downy Mildew</h4>
+                        <p class="text-sm text-gray-400">Primarily affects leaves, producing white downy growth on the undersides. Develops rapidly in high humidity, causing yellowing and premature leaf drop.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1068863711973605524~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1777866864&x-signature=pY6dxZze2TICfPxopEpW793bFzc%3D" alt="Grape Powdery Mildew" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold mb-2">Powdery Mildew</h4>
+                        <p class="text-sm text-gray-400">Can infect leaves, fruits, and new shoots. Affected areas develop a white powdery coating, causing leaf curling and withering in severe cases.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark py-8 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; CIC·Hackthon Club</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const mobileMenuItems = mobileMenu.querySelectorAll('a');
+            mobileMenuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

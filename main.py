@@ -7,6 +7,9 @@ app.secret_key = "concac"
 @app.route("/home")
 def home():
     return render_template("index.html")
+@app.route("/upload-image")
+def upload_Image()
+    pass
 
 
 

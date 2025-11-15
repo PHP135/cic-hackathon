@@ -22,6 +22,19 @@
                 }
             }
         }
+        
+        function showSubmit(){
+            const submitBtn = document.getElementById("submitBtn")
+            const fileInput = document.getElementById("image")
+
+            if (fileInput.files.length > 0){
+                submitBtn.classList.remove('hidden')
+
+            }else{
+                submitBtn.classList.add('hidden')
+            }
+        }
+
     </script>
     
     <style>
@@ -268,7 +281,13 @@
                         <i class="fas fa-cloud-upload-alt text-4xl text-secondary mb-4"></i>
                         <h3 class="text-xl font-bold mb-2">Upload Grape Leaf Image</h3>
                         <p class="text-gray-400 mb-4">Click or drag image here</p>
-                        <button class="btn-primary">Select Image</button>
+                        <form action="{{url_for('upload_Image')}}" method="post" enctype="multipart/form-data">
+                            <input type="file"  name="image" id="image" class="hidden" onchange="showSubmit()" multiple>
+
+                            <button type="button" class="btn-primary" onclick="document.getElementById('image').click()"> Select Image</button>
+                            
+                            <button type="submit" id="submitBtn" class="btn-primary hidden mt-2">Upload</button>
+                        </form>
                     </div>
                 </div>
             </div>

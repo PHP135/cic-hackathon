@@ -1,2 +1,0 @@
-# cic-hackathon
-smart farm
